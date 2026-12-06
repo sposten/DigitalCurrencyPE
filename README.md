@@ -20,6 +20,14 @@ A friendly, engineering-first introduction to digital money (Bitcoin, Ethereum, 
 8. **Appendix B:** A–Z glossary.
 9. **Appendix C:** Where to learn more (books, docs, tools, courses, communities, practice platforms).
 
+## Read It Online
+
+The latest edition of this guide, and the rest of the series, is free at **[proenough.com/guides](https://proenough.com/guides/)**.
+
+## Suggest a Change
+
+Corrections and improvements are welcome. [Open an issue](../../issues/new/choose) to flag a mistake, or send a pull request that edits `pro-enough-digital-currencies-guide.md` (the HTML and PDF are rebuilt after merging). See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the details.
+
 ## Build
 
 ```bash
