@@ -1352,6 +1352,7 @@ A few things to notice:
 - `immutable` values are fixed at deployment and can never change.
 - The **state machine** (`AwaitingDeposit` to `Funded` to `Released` or `Refunded`) is what makes "nothing can happen twice" true.
 - In `release` and `refund`, the state changes **before** the ether is sent. That's the **checks-effects-interactions** pattern, the standard defense against reentrancy (Section 33). If the recipient tried to call back in, `inState` would reject it.
+- **What a production escrow would add:** `release` and `refund` *push* ETH directly to the recipient, so if `seller` or `buyer` is a contract that rejects ETH, the call reverts; production contracts usually record a credit and use a **pull-payment** (`withdraw()`) function instead. A real contract would also reject `price_ == 0` or duplicate roles (like `arbiter == buyer`) and plan for what happens if the arbiter loses their key.
 
 #### The Tests: `test/SimpleEscrow.t.sol`
 
@@ -1475,7 +1476,7 @@ Useful variations: `forge test -vvvv` prints a full call trace for failures, `fo
 > [!TIP]
 > **Break it on purpose.** The best way to trust a test is to watch it fail. Move `state = State.Released;` below the `call` in `release`, or delete the `msg.sender` check in `refund`, and run `forge test` again. Which tests catch it? If none do, you've found a missing test.
 
-> **Try It Yourself (10 mins):** Add a test `test_RevertWhen_SellerReleases` proving the seller can't release funds to themselves. Then add a `deadline` to the constructor and a `reclaim()` function that lets the buyer take the money back if the deadline passes while still `Funded`. Use `vm.warp(block.timestamp + 8 days)` to time-travel in the test.
+> **Try It Yourself (10 mins):** Add a test `test_RevertWhen_SellerReleases` proving the seller can't release funds to themselves. Then add a `deadline` to the constructor and a `reclaim()` function that lets the buyer take the money back if the deadline passes while still `Funded`. Use `vm.warp(block.timestamp + 8 days)` to time-travel in the test. *(Bonus threat-model question: once you add `reclaim()`, what stops a dishonest buyer from receiving the bike, staying silent until the deadline passes, and taking their ETH back too? Note how a seller-triggered `dispute()` freeze before the deadline would change the game.)*
 
 ---
 
