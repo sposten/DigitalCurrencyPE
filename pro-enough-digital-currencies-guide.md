@@ -903,10 +903,10 @@ Anyone can deploy a token in minutes. That's empowering for builders and is also
 | `transferFrom(from, to, amount)` | The spender moves tokens it was approved for |
 | `totalSupply()` | Total tokens in existence |
 
-Tokens also have `decimals` (commonly 18, though many dollar stablecoins use 6), so "1 token" is stored as 1 followed by that many zeros.
+Tokens also have `decimals` (commonly 18, though many dollar stablecoins use 6), so "1 token" is stored as 1 followed by that many zeros. *(Developer gotcha: not every popular token follows the spec strictly—Ethereum mainnet USDT, for instance, doesn't return a `bool` from `transfer` or `approve`, which breaks standard Solidity calls. In production contracts, use a safe wrapper library such as OpenZeppelin's `SafeERC20`.)*
 
 > [!WARNING]
-> **Approvals are the number one way people get drained.** `approve` lets a contract move your tokens later without asking again. Many apps request *unlimited* approvals for convenience. If you approve a malicious contract (or a legitimate one that's later hacked), it can take everything you approved. Review and revoke old approvals with a tool like `revoke.cash` or your block explorer's token approval checker.
+> **Approvals are the number one way people get drained.** `approve` lets a contract move your tokens later without asking again, and many tokens also support gasless off-chain **`permit`** signatures (EIP-2612) that grant an approval without sending a transaction first. Many apps request *unlimited* approvals for convenience. If you approve—or sign a `permit` for—a malicious contract (or a legitimate one that's later hacked), it can take everything you authorized. Review and revoke existing on-chain approvals with a tool like `revoke.cash` or your block explorer's token approval checker, and never sign a `permit` prompt you don't recognize.
 
 #### ERC-721 and ERC-1155: Non-Fungible Tokens
 An **NFT (Non-Fungible Token)** under **ERC-721** is a token where every unit has a unique ID and a single owner. `ownerOf(tokenId)` says who owns it. What does the token actually *represent*? Usually a link to **metadata** (a JSON file with a name, description and image URL). That metadata often lives off-chain, on a web server or on **IPFS**, so the NFT is a receipt pointing to something, not the image itself. **ERC-1155** lets one contract manage many token types, fungible and non-fungible, which games use for items.
