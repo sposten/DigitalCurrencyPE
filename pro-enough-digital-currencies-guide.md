@@ -714,7 +714,7 @@ Ethereum uses an **account model**, more like a bank ledger than a wallet full o
 | **Externally Owned Account (EOA)** | A private key | No | Your wallet address |
 | **Contract account** | Its own code | Yes | A token, an exchange pool, an escrow |
 
-Every account has a **balance** and a **nonce** (a counter of transactions sent, which prevents replaying the same transaction twice). Contract accounts also have **code** and **storage**. Addresses are 20 bytes, shown as `0x` plus 40 hex characters, derived from the last 20 bytes of the Keccak-256 hash of the public key. Mixed upper and lower case in an address is a checksum (EIP-55) that catches typos.
+Every account has a **balance** and a **nonce**: for an EOA, the nonce counts transactions sent (preventing replay attacks); for a contract account, which can't initiate transactions on its own, it counts how many child contracts that contract has created. Contract accounts also have **code** and **storage**. Addresses are 20 bytes, shown as `0x` plus 40 hex characters: an EOA's address is the last 20 bytes of the Keccak-256 hash of its public key, whereas a contract has no private or public key at all—its address is derived deterministically from the deployer's address and nonce (or a chosen salt). Mixed upper and lower case in an address is a checksum (EIP-55) that catches typos.
 
 *(Since the 2025 Pectra upgrade, EIP-7702 also lets an EOA temporarily point at contract code, which wallets use for features like batched transactions and sponsored fees. It's powerful, and scammers have already abused it through phishing signatures, so treat "upgrade your account" prompts with suspicion.)*
 
