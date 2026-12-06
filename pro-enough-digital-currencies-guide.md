@@ -814,7 +814,7 @@ People stake solo, through services, or through **liquid staking** protocols tha
 Ethereum's roadmap bets on **rollups** to scale: do the execution elsewhere, cheaply, and use Ethereum for security. If you deploy an app today, odds are good you'll deploy it on a rollup.
 
 #### The Idea: Do the Homework Elsewhere, Hand in the Answer
-A **rollup** executes transactions off the main chain (layer 1) on its own chain (layer 2), bundles many of them together, and posts the compressed transaction data and a commitment to the resulting state back to Ethereum. Because the data lives on Ethereum, anyone can reconstruct the rollup's state and check it. The two families differ in how they prove the result is correct.
+A **rollup** executes transactions off the main chain (layer 1) on its own chain (layer 2), bundles many of them together, and posts the compressed transaction data (or, for many ZK rollups, just the resulting state diffs) along with a state commitment back to Ethereum. With EIP-4844 blobs, Ethereum guarantees that data stays available long enough for anyone to download, reconstruct the state and challenge invalid updates—roughly 18 days before L1 nodes prune old blobs, while rollup nodes and archivers keep the full history. The two families differ in how they prove the result is correct.
 
 | | Optimistic Rollups | ZK (Zero-Knowledge) Rollups |
 | :--- | :--- | :--- |
