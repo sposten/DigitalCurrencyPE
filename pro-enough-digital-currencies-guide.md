@@ -716,7 +716,7 @@ Ethereum uses an **account model**, more like a bank ledger than a wallet full o
 
 Every account has a **balance** and a **nonce** (a counter of transactions sent, which prevents replaying the same transaction twice). Contract accounts also have **code** and **storage**. Addresses are 20 bytes, shown as `0x` plus 40 hex characters, derived from the last 20 bytes of the Keccak-256 hash of the public key. Mixed upper and lower case in an address is a checksum (EIP-55) that catches typos.
 
-*(Since the 2025 Pectra upgrade, EIP-7702 also lets an EOA temporarily point at contract code, which wallets use for features like batched transactions and sponsored fees. It's powerful, and scammers have already abused it through phishing signatures, so treat "upgrade your account" prompts with suspicion.)*
+*(Since the 2025 Pectra upgrade, EIP-7702 also lets an EOA delegate to contract code—writing a persistent pointer into the account's code field that stays active across future transactions until you explicitly sign a new authorization to change it or clear it to the zero address. Wallets use this for batched transactions and sponsored fees, and scammers have abused it with phishing signatures that permanently wire a victim's EOA to a drainer contract (even across multiple chains if `chain_id` is `0`), so treat "upgrade your account" prompts with suspicion.)*
 
 #### Smart Contracts
 A **smart contract** is a program deployed to the blockchain. It's not smart and not legally a contract; think of it as a **vending machine**: put in the right input, and it does exactly what its code says, every time, for everyone. Once deployed, its code usually can't be changed (unless it was designed to be upgradable, which brings its own trust questions).
