@@ -314,6 +314,8 @@ def h(data: bytes) -> bytes:
     return hashlib.sha256(data).digest()
 
 def merkle_root(items):
+    if not items:
+        raise ValueError("items must not be empty")
     level = [h(x.encode()) for x in items]
     while len(level) > 1:
         if len(level) % 2 == 1:          # odd count: duplicate the last hash (Bitcoin's rule)
@@ -333,6 +335,9 @@ root: 66d1ff092125fa76f04499c1436b9af8ab1a5a63cf9131768ede37df87bc117d
 ```
 
 Change one transaction anywhere and the root changes. *(Real Bitcoin uses double SHA-256 and a specific byte order, but the shape is identical.)*
+
+> [!NOTE]
+> **Don't copy Bitcoin's exact tree rules into new systems.** Duplicating the last hash means `["tx1", "tx2", "tx3"]` and `["tx1", "tx2", "tx3", "tx3"]` produce the exact same root—a quirk that caused a real Bitcoin bug (CVE-2012-2459) requiring extra consensus checks. Using the same hash for leaves and internal nodes can also let a 64-byte leaf masquerade as an internal node. Modern Merkle trees (like Certificate Transparency, RFC 6962) avoid duplicating odd nodes and prefix leaves (`0x00`) differently from internal nodes (`0x01`).
 
 > **Try It Yourself (10 mins):** Extend `merkle.py` with a function that returns the proof (the list of sibling hashes) for item 2, and a second function that verifies the proof against the root. You've just written the core of a light client.
 
