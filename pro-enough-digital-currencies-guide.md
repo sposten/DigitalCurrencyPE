@@ -1032,7 +1032,7 @@ flowchart TD
     ETH --> A2["0x addresses..."]
 ```
 
-Because the derivation is standard, the same words restore your wallet in any compatible wallet app. That's convenient, and it means **anyone who sees those words owns everything derived from them.** An optional **passphrase** (sometimes called the "25th word") creates a completely different set of wallets from the same words, adding protection if the words alone are found.
+Because the derivation is standard, the same words restore your wallet in any compatible wallet app. That's convenient, and it means **anyone who sees those words owns everything derived from them.** An optional **passphrase** (sometimes called the "25th word") creates a completely different set of wallets from the same words, adding protection if the words alone are found. Be careful with it, though: unlike the 12 or 24 words, a BIP-39 passphrase has **no checksum** and never says "wrong password." One typo or capitalization change silently opens a valid, empty wallet—and losing the passphrase locks you out permanently even if you still have the seed words—so back it up separately and test recovery before sending real funds.
 
 **Seed phrase rules:**
 - Write it on paper or stamp it in metal. Never in a photo, a cloud note, an email or a password manager you also use for everyday logins.
