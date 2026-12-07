@@ -1149,7 +1149,7 @@ fallbackfee=0.0001
 [regtest]
 txindex=1
 CONF
-bitcoind -datadir=$HOME/btc-lab -daemon
+bitcoind -datadir=$HOME/btc-lab -daemonwait
 alias bcli='bitcoin-cli -datadir=$HOME/btc-lab'
 bcli getblockchaininfo | head -4
 ```
@@ -1160,7 +1160,7 @@ bcli getblockchaininfo | head -4
   "headers": 0,
 ```
 
-*(`fallbackfee` gives the wallet a fee rate to use, because a brand-new regtest chain has no fee history to estimate from. `txindex` lets you look up any transaction by ID.)*
+*(`-daemonwait` runs `bitcoind` in the background and waits until its RPC server is ready before returning your prompt. `fallbackfee` gives the wallet a fee rate to use, because a brand-new regtest chain has no fee history to estimate from. `txindex` lets you look up any transaction by ID.)*
 
 #### Make Two Wallets and Mine Some Coins
 
@@ -1237,7 +1237,7 @@ Signet's chain is far smaller than mainnet's, but it still takes disk space and 
 
 ```bash
 mkdir -p ~/btc-signet
-bitcoind -datadir=$HOME/btc-signet -signet -prune=1000 -daemon
+bitcoind -datadir=$HOME/btc-signet -signet -prune=1000 -daemonwait
 alias scli='bitcoin-cli -datadir=$HOME/btc-signet -signet'
 scli getblockchaininfo | grep -E '"chain"|"blocks"|"headers"|verificationprogress'
 ```
@@ -1820,7 +1820,7 @@ Grouped by job. The section number tells you where the full story lives.
 ### Bitcoin Core (regtest and signet)
 | Task | Command | Notes |
 | :--- | :--- | :--- |
-| Start a node | `bitcoind -datadir=DIR -regtest -daemon` | `-signet -prune=1000` for signet (Sections 29, 30) |
+| Start a node | `bitcoind -datadir=DIR -regtest -daemonwait` | `-signet -prune=1000` for signet (Sections 29, 30) |
 | Chain status | `bitcoin-cli getblockchaininfo` | Add the same `-datadir` / network flags |
 | Make a wallet | `bitcoin-cli createwallet NAME` | Then `-rpcwallet=NAME` |
 | New address | `bitcoin-cli -rpcwallet=NAME getnewaddress` | `bcrt1` regtest, `tb1` signet |
