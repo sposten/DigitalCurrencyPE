@@ -278,7 +278,7 @@ That's the whole security model of a cryptocurrency transaction in four commands
 That last row is why phishing works so well in crypto: attackers don't break the math, they trick people into signing.
 
 > [!WARNING]
-> **Randomness matters.** ECDSA needs a fresh, unpredictable random number for every signature. Wallets that reused or leaked that number have had their private keys recovered by attackers. This is one of many reasons to use well-audited wallet software instead of rolling your own.
+> **Nonce handling matters.** Standard ECDSA needs a unique, secret per-signature number (nonce); wallets that reused or leaked it—often due to a weak random-number generator—have had their private keys recovered by attackers. Modern audited libraries avoid relying on live randomness by deriving the nonce deterministically from the private key and message hash (**RFC 6979**), which is one of many reasons to use well-audited wallet software instead of rolling your own.
 
 > **Try It Yourself (5 mins):** Generate a second key pair called `sam.key`/`sam.pub`. Sign `tx.txt` with Alex's key, then try to verify it with Sam's public key. Explain in one sentence why it fails.
 
